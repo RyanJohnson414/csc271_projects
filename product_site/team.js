@@ -1,4 +1,4 @@
-function team(name, abbreviation, logo, wins, losses, overtimeLosses, goalsFor, goalsAgainst, games, roster, colors) {
+function team(name, abbreviation, logo, wins, losses, overtimeLosses, goalsFor, goalsAgainst, games, roster, colors, video) {
     this.name = name;
     this.logo = logo;
     this.abbreviation = abbreviation;
@@ -10,6 +10,7 @@ function team(name, abbreviation, logo, wins, losses, overtimeLosses, goalsFor, 
     this.goalsAgainst = goalsAgainst;
     this.roster = roster;
     this.colors = colors;
+    this.video = video;
 
     this.getPoints = function() {
         return (this.wins * 2) + this.overtimeLosses;
@@ -51,7 +52,8 @@ var Bruins = new team(
         "Mason Lohrei", "Will Borgen",
         "Jeremy Swayman", "Michael DiPietro"
     ],
-    ["#000000", "#FFFFFF", "#FFB81C"]
+    ["#000000", "#FFFFFF", "#FFB81C"],
+    "https://www.youtube.com/embed/AcQTiruicFo?si=ErOpVRqnBi4KlZLK"
 );
 
 var Sabres = new team(
@@ -69,7 +71,8 @@ var Sabres = new team(
         "Caleb Jones", "Louis Crevier",
         "Ukko-Pekka Luukkonen", "Alex Lyon"
     ],
-    ["#003087", "#FFFFFF", "#FFB81C"]
+    ["#003087", "#FFFFFF", "#FFB81C"],
+    "https://www.youtube.com/embed/FL9r5cr-gec?si=M42vbFb9T_SokR2_"
 );
 
 var teams = [Bruins, Sabres];
@@ -151,6 +154,16 @@ function loadTeam() {
         if (playerCell) {
             playerCell.textContent = selectedTeam.getPlayer(i);
         }
+    }
+
+    var teamVideo = document.getElementsByTagName("iframe")[0];
+    if (selectedTeam.video) {
+        teamVideo.src = selectedTeam.video;
+        teamVideo.title = selectedTeam.name + " video";
+        teamVideo.hidden = false;
+    } else {
+        teamVideo.removeAttribute("src");
+        teamVideo.hidden = true;
     }
 
     changeColors();
