@@ -27,78 +27,199 @@
         </script>
     </head>
     <body>
-        <div class="header">
-        <img src = "images/Logo_Bruins_Boston.png" alt="" width = 200px>
-        <!--Logo taken from wikimedia commons-->
-        <h1>Boston Bruins Roster</h1>
-        <p>This page is created to inform on the lines the Boston Bruins Hockey teams will be using for the next game and giving basic information about the team and its current make up</p>
-        </div>
-        <hr>
-        <div class="content">
-        <h2>Offensive Lines</h2>
+                <div class="navbar">
 
-        <table>
-            <tr>
-                <th>Left Wing</th>
-                <th>Center</th>
-                <th>Right Wing</th>
-            </tr>
-            <tr>
-                <th>Morgan Geekie</th>
-                <th>Pavel Zacha</th>
-                <th>David Pastrnak</th>
-            </tr>
-           
-            <tr>
-                <th>Marat Khusnutdinov</th>
-                <th>Fraser Minten</th>
-                <th>JJ Peterka</th>
-            </tr>
-            
-            <tr>
-                <th>Casey Mittelstadt</th>
-                <th>Elias Lindholm</th>
-                <th>James Hagens</th>
-            </tr>
-           
-            <tr>
-                <th>Tanner Jeanot</th>
-                <th>Matthew Poitras</th>
-                <th>Mark Kastelic</th>
-            </tr>
-        </table>
+            <a class="brand" href="hockeyhome.html">
+                RINKSIDE
+            </a>
+
+            <a href="hockeyhome.html">Home</a>
+            <a href="hockeyhome.html#teams">Teams</a>
+            <a href="hockeyhome.html#scores">Scores</a>
+            <a href="hockeyhome.html#standings">Standings</a>
+
+            <button id="jerseyToggle">Home / Away</button>
+
         </div>
-        <br>
-        <hr>
-        <div class="contentCenter">
-        <h2>Defensive Pairs</h2>
-        <table>
-         
-            <tr>
-                <th>Hampus Lindholm</th>
-                <th>Will Borgen</th>
-            </tr>
-          
-            <tr>
-                <th>Nikita Zadorov</th>
-                <th>Connor Clifton</th>
-            </tr>
-         
-            <tr>
-                <th>Frederick Brunet</th>
-                <th>Mason Lohrei</th>
-            </tr>
-        </table>
-        </div>
-        <div class="contentCenter">
-        <h2>Goalies</h2>
-        <table>
-            <tr>
-                <th>Jeremy Swayman</th>
-                <th>Michael Dipietro</th>
-            </tr>
-        </table>
-        </div>
+
+        <div class="container">
+
+            <div class="card team-header">
+
+                <img id="teamLogo" alt="Team Logo" width="150">
+
+                <h1 id="teamName"></h1>
+
+                <p id="teamRecord"></p>
+
+            </div>
+
+            <!-- Team Statistics -->
+            <div class="card">
+
+                <h2>Season Overview</h2>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <h3>Games Played</h3>
+                        <p id="gamesPlayed"></p>
+                    </div>
+
+                    <div class="stat">
+                        <h3>Wins</h3>
+                        <p id="wins"></p>
+                    </div>
+
+                    <div class="stat">
+                        <h3>Losses</h3>
+                        <p id="losses"></p>
+                    </div>
+
+                    <div class="stat">
+                        <h3>Points</h3>
+                        <p id="points"></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="grid">
+
+                <div class="card">
+
+                    <h2>Team Statistics</h2>
+
+                    <table>
+                        <tr>
+                            <th>Overtime Losses</th>
+                            <td id="overtimeLosses"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Goals For</th>
+                            <td id="goalsFor"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Goals Against</th>
+                            <td id="goalsAgainst"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Goal Differential</th>
+                            <td id="goalDiff"></td>
+                        </tr>
+
+                        <tr>
+                            <th>Win Percentage</th>
+                            <td id="winPercentage"></td>
+                        </tr>
+                    </table>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>Recent Games</h2>
+
+                    <p>No recent games entered yet.</p>
+
+                </div>
+
+            </div>
+
+            <!-- Offensive Lines -->
+            <div class="card">
+
+                <h2>Offensive Lines</h2>
+
+                <table>
+                    <tr>
+                        <th>Left Wing</th>
+                        <th>Center</th>
+                        <th>Right Wing</th>
+                    </tr>
+
+                    <tr>
+                        <td id="player0"></td>
+                        <td id="player1"></td>
+                        <td id="player2"></td>
+                    </tr>
+
+                    <tr>
+                        <td id="player3"></td>
+                        <td id="player4"></td>
+                        <td id="player5"></td>
+                    </tr>
+
+                    <tr>
+                        <td id="player6"></td>
+                        <td id="player7"></td>
+                        <td id="player8"></td>
+                    </tr>
+
+                    <tr>
+                        <td id="player9"></td>
+                        <td id="player10"></td>
+                        <td id="player11"></td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <div class="grid">
+
+                <!-- Defensive Pairings -->
+                <div class="card">
+
+                    <h2>Defensive Pairs</h2>
+
+                    <table>
+                        <tr>
+                            <th>Left Defense</th>
+                            <th>Right Defense</th>
+                        </tr>
+
+                        <tr>
+                            <td id="player12"></td>
+                            <td id="player13"></td>
+                        </tr>
+
+                        <tr>
+                            <td id="player14"></td>
+                            <td id="player15"></td>
+                        </tr>
+
+                        <tr>
+                            <td id="player16"></td>
+                            <td id="player17"></td>
+                        </tr>
+                    </table>
+
+                </div>
+
+                <!-- Goalies -->
+                <div class="card">
+
+                    <h2>Goalies</h2>
+
+                    <table>
+                        <tr>
+                            <th>Starter</th>
+                            <th>Backup</th>
+                        </tr>
+
+                        <tr>
+                            <td id="player18"></td>
+                            <td id="player19"></td>
+                        </tr>
+                    </table>
+
+                </div>
+
+            </div>
         <div class="content">
         <div class="images">
         <img src = "images/Boston_Bruins_Stanley_Cup_Champions_Banner.jpg" alt="" width = 400px>
@@ -161,5 +282,6 @@
             <p> </p>
             <a href="mailto:ryan.johnson@uri.edu">Contact Me!</a>
         </div>
+        <script src="team.js"></script>
     </body>
 </html>

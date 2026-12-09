@@ -1,4 +1,4 @@
-function team(name, abreviation, logo, wins, losses, overtimeloss, goalsfor, goalsAgainst, games, roster, colors){
+function team(name, abbreviation, logo, wins, losses, overtimeLosses, goalsFor, goalsAgainst, games, roster, colors) {
     this.name = name;
     this.logo = logo;
     this.abbreviation = abbreviation;
@@ -9,73 +9,145 @@ function team(name, abreviation, logo, wins, losses, overtimeloss, goalsfor, goa
     this.games = games;
     this.goalsAgainst = goalsAgainst;
     this.roster = roster;
-    this.colors = colors
+    this.colors = colors;
 
-    this.getPoints = function(){
-        return((this.wins * 2) + this.overtimeLosses);
-    }
+    this.getPoints = function() {
+        return (this.wins * 2) + this.overtimeLosses;
+    };
 
-    this.goalDiff = function(){
-        return(this.goalsFor - this.goalsAgainst)
-    }
-    
-    this.GetRecord = function() {
+    this.goalDiff = function() {
+        return this.goalsFor - this.goalsAgainst;
+    };
+
+    this.getRecord = function() {
         return this.wins + "-" + this.losses + "-" + this.overtimeLosses;
-    }
+    };
 
     this.getWinPercentage = function() {
-
-        if (this.getGamesPlayed() === 0) {
+        if (this.games === 0) {
             return 0;
         }
 
-        return (this.wins / this.getGamesPlayed()) * 100;
-    }
+        return (this.wins / this.games) * 100;
+    };
 
-    this.getplayer = function(index) {
+    this.getPlayer = function(index) {
         return this.roster[index];
-    }
+    };
 }
 
-var Bruins = new team("Boston Bruins", 
-    "BOS", 
-    "images/Logo_Bruins_Boston.png", 
+var Bruins = new team(
+    "Boston Bruins",
+    "BOS",
+    "images/Logo_Bruins_Boston.png",
     17, 11, 1, 102, 87, 29,
     [
-        // Offensive lines (LW, C, RW)
         "Casey Mittlestadt", "Pavel Zacha", "David Pastrnak",
         "JJ Paterka", "Fraser Minten", "Morgan Geekie",
         "Marat Khusnutdinov", "Matthew Poitras", "James Hagens",
         "Tanner Jeannot", "Sean Kuraly", "Mark Kastelic",
-        
-        // Defensive pairings (LD, RD)
-        "Hampus Lindholm","Charlie McAvoy",
-        "Nikita Zadorov","Connor Clifton",
-        "Mason Lohrei","Will Borgen",
-        
-        // Goalies
-        "Jeremy Swayman","Michael DiPietro"
+        "Hampus Lindholm", "Charlie McAvoy",
+        "Nikita Zadorov", "Connor Clifton",
+        "Mason Lohrei", "Will Borgen",
+        "Jeremy Swayman", "Michael DiPietro"
     ],
-        
-    ["#000000","#FFFFFF","#FFB81C"]);
+    ["#000000", "#FFFFFF", "#FFB81C"]
+);
 
-var Sabres = new team("Buffalo Sabres",
+var Sabres = new team(
+    "Buffalo Sabres",
     "BUF",
     "images/Logo_Sabres_Buffalo.png",
     16, 10, 3, 95, 89, 29,
     [
-        // Offensive lines (LW, C, RW)
         "Zach Benson", "Jiri Kulich", "Tage Thompson",
         "Jason Zucker", "Ryan McLeod", "Jack Quinn",
         "Peyton Krebs", "Konsta Helenius", "Josh Doan",
         "Beck Malenstyn", "Justin Danforth", "Sam Carrick",
-
-        // Defensive pairings (LD, RD)
         "Olen Zellweger", "Rasmus Dahlin",
         "Owen Power", "Conor Timmins",
         "Caleb Jones", "Louis Crevier",
-
-        // Goalies
         "Ukko-Pekka Luukkonen", "Alex Lyon"
     ],
-    ["#003087", "#FFFFFF", "#FFB81C"]);
+    ["#003087", "#FFFFFF", "#FFB81C"]
+);
+
+var teams = [Bruins, Sabres];
+var teamId = sessionStorage.getItem("selectedTeam");
+var selectedTeam = Bruins;
+
+for (var i = 0; i < teams.length; i++) {
+    if (teams[i].abbreviation === teamId) {
+        selectedTeam = teams[i];
+        break;
+    }
+}
+
+function changeColors() {
+    var awayMode = document.body.classList.contains("away-mode");
+    var backgroundColor;
+    var textColor;
+    var bodyBackgroundColor;
+
+    if (awayMode) {
+        backgroundColor = selectedTeam.colors[1];
+        textColor = selectedTeam.colors[0];
+        bodyBackgroundColor = "#eeeeee";
+    } else {
+        backgroundColor = selectedTeam.colors[0];
+        textColor = selectedTeam.colors[1];
+        bodyBackgroundColor = selectedTeam.colors[0];
+    }
+
+    var cards = document.getElementsByClassName("card");
+
+    document.body.style.backgroundColor = bodyBackgroundColor;
+    document.body.style.color = textColor;
+
+    for (var i = 0; i < cards.length; i++) {
+        cards[i].style.backgroundColor = backgroundColor;
+        cards[i].style.color = textColor;
+        cards[i].style.borderColor = selectedTeam.colors[2];
+    }
+
+    var header = document.querySelector(".team-header");
+    header.style.backgroundColor = backgroundColor;
+    header.style.color = textColor;
+    header.style.borderBottomColor = selectedTeam.colors[2];
+}
+
+function toggleJersey() {
+    document.body.classList.toggle("away-mode");
+    changeColors();
+}
+
+function loadTeam() {
+    document.getElementById("teamName").textContent = selectedTeam.name;
+    document.getElementById("teamRecord").textContent = selectedTeam.getRecord();
+    document.getElementById("points").textContent = selectedTeam.getPoints();
+    document.getElementById("gamesPlayed").textContent = selectedTeam.games;
+    document.getElementById("wins").textContent = selectedTeam.wins;
+    document.getElementById("losses").textContent = selectedTeam.losses;
+    document.getElementById("overtimeLosses").textContent = selectedTeam.overtimeLosses;
+    document.getElementById("goalsFor").textContent = selectedTeam.goalsFor;
+    document.getElementById("goalsAgainst").textContent = selectedTeam.goalsAgainst;
+    document.getElementById("goalDiff").textContent = selectedTeam.goalDiff();
+    document.getElementById("winPercentage").textContent =
+        selectedTeam.getWinPercentage().toFixed(1) + "%";
+
+    var logo = document.getElementById("teamLogo");
+    logo.src = selectedTeam.logo;
+    logo.alt = selectedTeam.name + " logo";
+
+    for (var i = 0; i < selectedTeam.roster.length; i++) {
+        var playerCell = document.getElementById("player" + i);
+        if (playerCell) {
+            playerCell.textContent = selectedTeam.getPlayer(i);
+        }
+    }
+
+    changeColors();
+}
+
+document.getElementById("jerseyToggle").addEventListener("click", toggleJersey);
+loadTeam();
