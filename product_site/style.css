@@ -1,121 +1,270 @@
-/*
-    Name: Ryan Johnson
-    Date: 10/21/26
-
-*/
-body{
-    background-color: white;
-    font-family: Arial, Helvetica, sans-serif;
+:root {
+    --team-home: #162635;
+    --team-away: #ffffff;
+    --team-accent: #FFB81C;
 }
 
-h1{
+body {
+    background-color: #181818;
+    color: white;
     font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+h1 {
     font-size: 32px;
 }
 
-h2{
-    font-family: Arial, Helvetica, sans-serif;
+h2 {
     font-size: 24px;
 }
 
-p{
-    font-family: Arial, Helvetica, sans-serif;
+p {
+    font-size: 16px;
 }
 
 .highlight {
     font-weight: bold;
 }
 
-/* had to look up ID selector on google alongside class went with most basic examples */
 #main-title {
     text-align: center;
 }
 
-a:link {
-    color: blue;
-    
-}
-
-a:visited {
-    color: purple;
+a:link, a:visited {
+    color: white;
 }
 
 a:hover {
-    color: red;
+    text-decoration: underline;
 }
 
-
-.header{
-    font-family: Times New Roman, Times, serif;
-
-    overflow: hidden;
-    padding-bottom: 10px;
-    padding-left: 5px;
-    padding-right: 5px;
-    padding-top: 5px;
-    background-color: white;
-    color: black;
-
-    a:link{
-        color: red;
-    }
-}
-
-.content {
-    float: left;
-    width: 90%;
-    margin: 16px;
+/* Navigation bar */
+.navbar {
+    background-color: #111111;
+    color: white;
     padding: 15px;
-    text-align: center;
-    background-color: white;
-    color: black;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
 
+.navbar a:link, .navbar a:visited {
+    color: white;
+    text-decoration: none;
+}
 
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#jerseyToggle {
+    margin-left: auto;
+}
+
+/* Main page layout */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+/* Reusable cards; older classes still work during the redesign */
+.card, .header, .content, .contentCenter {
+    background-color: #262626;
+    color: white;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 16px;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.grid .card {
+    margin-bottom: 0;
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+body .header, body  .content, body  .contentCenter {
+    width: 90%;
+    max-width: 1100px;
+    box-sizing: border-box;
+    margin: 16px auto;
 }
 
 .contentCenter {
     text-align: center;
-    width: 90%;
-    margin: 16px;
-    padding: 15px;
-    text-align: center;
-    background-color: white;
-    color: black;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-
-
 }
 
+.team-card {
+    display: block;
+    text-decoration: none;
+    border-top: 5px solid var(--card-accent, var(--team-accent));
+}
 
+.team-card:hover {
+    border-color: var(--card-accent, var(--team-accent));
+}
+
+.team-header {
+    background-color: var(--team-home);
+    color: white;
+    border-bottom: 5px solid var(--team-accent);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.team-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 8px;
+}
+
+.team-abbr {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.stat {
+    text-align: center;
+    border-top: 4px solid var(--team-accent);
+    padding: 10px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 24px;
+}
+
+.muted, .stat span {
+    font-size: 14px;
+}
+
+/* Standings and roster tables */ 
+/* this part was done by AI I wanted to fix my UI I will manually fix this in the future.*/
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #555555;
+}
+
+.selected-team {
+    border-left: 4px solid var(--team-accent);
+    font-weight: bold;
+}
+
+button input[type=submit] {
+    background-color: #444444;
+    color: white;
+    border: 1px solid #777777;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+input[type=text]{
+    padding: 5px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+input[type=number] {
+    padding: 5px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
 
 .images {
-    float: left;
     margin: 10px;
-    max-width: 100%;
-    height: auto;
-
-    
 }
 
-@media screen and (max-width: 600px){
-    .header{
-        a {
-            float: none;
-            text-align: left;
-            width: 100%;
-
-        }
-    }
-    .content {
-    float: none;
-    width: 100%;
+img {
     max-width: 100%;
-    margin: 5px;
-    padding: 20px;
-    font-size: 18px;
-    }
-    
+}
+
+iframe {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+}
+
+/* Away jersey / light mode */
+body.away-mode {
+    background-color: #eeeeee;
+    color: black;
+}
+
+.away-mode .card, .away-mode .header,
+.away-mode .content, .away-mode .contentCenter {
+    background-color: white;
+    color: black;
+    border-color: #cccccc;
+}
+
+.away-mode a:link, .away-mode a:visited {
+    color: var(--team-home);
+}
+
+.away-mode .navbar a:link, .away-mode .navbar a:visited {
+    color: white;
+}
+
+.away-mode .team-header {
+    background-color: var(--team-away);
+    color: var(--team-home);
+    border-bottom: 5px solid var(--team-accent);
+}
+
+.away-mode .team-card {
+    border-top: 5px solid var(--card-accent, var(--team-accent));
+}
+
+.away-mode th, .away-mode td {
+    border-bottom: 1px solid #cccccc;
+}
+
+/* Keep hidden team sections hidden */
+[hidden] {
+    display: none !important;
 }

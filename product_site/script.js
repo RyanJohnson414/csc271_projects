@@ -140,3 +140,5 @@ if(submitButton != null) {
 
 //     pointsInfo.innerHTML = "Your total points are: <strong>" + totalPoints + "</strong>";
 // });
+
+
