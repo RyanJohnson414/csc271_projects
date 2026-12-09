@@ -100,6 +100,7 @@ function changeColors() {
     }
 
     var cards = document.getElementsByClassName("card");
+    var content = document.getElementsByClassName("content");
 
     document.body.style.backgroundColor = bodyBackgroundColor;
     document.body.style.color = textColor;
@@ -108,6 +109,12 @@ function changeColors() {
         cards[i].style.backgroundColor = backgroundColor;
         cards[i].style.color = textColor;
         cards[i].style.borderColor = selectedTeam.colors[2];
+    }
+
+    for (var i = 0; i < content.length; i++) {
+        content[i].style.backgroundColor = backgroundColor;
+        content[i].style.color = textColor;
+        content[i].style.borderColor = selectedTeam.colors[2];
     }
 
     var header = document.querySelector(".team-header");
