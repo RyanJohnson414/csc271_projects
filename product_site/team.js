@@ -1,7 +1,7 @@
 function team(name, abbreviation, logo, wins, losses, overtimeLosses, goalsFor, goalsAgainst, games, roster, colors, video) {
     this.name = name;
-    this.logo = logo;
     this.abbreviation = abbreviation;
+    this.logo = logo;
     this.losses = losses;
     this.wins = wins;
     this.goalsFor = goalsFor;
@@ -59,7 +59,7 @@ var Bruins = new team(
 var Sabres = new team(
     "Buffalo Sabres",
     "BUF",
-    "images/Logo_Sabres_Buffalo.png",
+    "images/buffalo-sabres.png",
     16, 10, 3, 95, 89, 29,
     [
         "Zach Benson", "Jiri Kulich", "Tage Thompson",
