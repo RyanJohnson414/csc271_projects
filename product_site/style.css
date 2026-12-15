@@ -78,12 +78,20 @@ a:hover {
 .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 16px;
+    gap: 0px;
+    margin-bottom: 8px;
 }
 
-/* Reusable cards; older classes still work during the redesign */
-.card, .header, .content, .contentCenter {
+.gridSecond {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0px;
+    margin-bottom: 8px;
+    margin-left: 24px;
+    margin-right: 24px;
+}
+
+.card {
     background-color: #262626;
     color: white;
     border: 1px solid #444444;
@@ -94,6 +102,61 @@ a:hover {
     overflow-wrap: break-word;
 }
 
+.header {
+    background-color: #262626;
+    color: white;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 16px;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.content {
+    background-color: #262626;
+    color: white;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 16px;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+.contentCenter {
+    background-color: #262626;
+    color: white;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 16px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.contentfloatl {
+    background-color: #262626;
+    color: white;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 16px;
+    min-width: 0;
+    flex-wrap: wrap;
+    grid-row: span;
+}
+.contentfloatr {
+    background-color: #262626;
+    color: white;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 16px;
+    min-width: 0;
+    overflow-wrap: break-word;
+    float: right;
+}
+/*Wanted to use these 2 above to make them left and right for east vs west divisions but kept overlapping on other parts */
 .grid .card {
     margin-bottom: 0;
 }
@@ -166,8 +229,6 @@ body .header, body  .content, body  .contentCenter {
     font-size: 14px;
 }
 
-/* Standings and roster tables */ 
-/* this part was done by AI I wanted to fix my UI I will manually fix this in the future.*/
 .table-wrap {
     overflow-x: auto;
 }
@@ -229,7 +290,6 @@ footer {
     padding: 15px;
 }
 
-/* Away jersey / light mode */
 body.away-mode {
     background-color: #eeeeee;
     color: black;
@@ -264,7 +324,6 @@ body.away-mode {
     border-bottom: 1px solid #cccccc;
 }
 
-/* Keep hidden team sections hidden */
 [hidden] {
     display: none !important;
 }

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+    Name: Ryan Johnson
+    Date: Dec 14th, 2026
+    Description: This page moves over some of the functions that were located on the original homepage beforehand 
+    with these it allows me to keep it in the script files (moving to a separate script file for ease of reading
+    and use of a separate script file removes some errors based on the structure. 
+
+-->
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="Description" content="This page is overflow for the mainpage and includes the previously included facts, points calcualtor, and position choosing chart">
+        <meta name="keywords" content="Hockey, Stats, Starting Lines, Defensive Pairs, Bruins, Boston">
+        <title>Rinkside homepage</title>
+        <link href="style.css" type="text/css" rel="stylesheet">
+        <meta property="og:title" content="Hockey Statistics Page" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://ryanjohnson.rhody.dev/csc271_projects/product_site/hockeyhome.html" />
+         <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z0714EPZF0"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-Z0714EPZF0');
+        </script>
+    </head>
+
+    <body>
+        <div class="content">
+        <h2>Hockey Position Guide</h2>
+
+        <p class="descriptor">Click a button to learn about each position!</p>
+
+        <button id="goalieButton">Goalie</button> 
+
+        <button id="defenderButton">Defender</button>
+
+        <button id="forwardButton">Forward</button>
+
+        <p id="positionInfo">Position information will appear here.</p>
+
+        <p id="playerCount"></p>
+        <h2>Calculate Points</h2>
+
+        <form id="pointsForm">
+
+            <input type="number" id="goals">
+            <label for="goals">Goals:</label>
+            
+            <p id="goalsFeedback"></p>
+            <input type="number" id="assists">
+            <label for="assists">Assists:</label>
+            
+            <p id="assistsFeedback"></p>
+            
+            <button type="submit" id="calculateButton">Calculate Points</button>
+            
+            <p class="pointsInfo">Your total points will appear here.</p>
+            
+            <p id="formFeedback"></p>
+        </form>
+        </div>
+         <div class="content" id="hockeyFacts">
+            <h2>Hockey Facts</h2>
+            <ul id="factsList"></ul>
+        </div>
+        <div class="content">
+            <p>Answer these three questions to find out which hockey position fits you best!</p>
+            <p>1. Do you enjoy scoring goals and attacking the opponent's net?</p>
+            <input type="radio" name="scoring" value="yes"> Yes
+            <input type="radio" name="scoring" value="no"> No
+
+            <p>2. Would you rather protect your team's net and stop shots?</p>
+            <input type="radio" name="goalie" value="yes"> Yes
+            <input type="radio" name="goalie" value="no"> No
+
+            <p>3. Do you enjoy blocking shots and stopping opponents?</p>
+            <input type="radio" name="defending" value="yes"> Yes
+            <input type="radio" name="defending" value="no"> No
+
+            <button id="submitQuiz">Submit Answers</button>
+
+            <h3 id="positionResult"></h3>
+        </div>
+
+
+        <div class="content">
+            <h3>Links:</h3>
+            <a href="hockeyhome.html">Home</a>
+            <p> </p>
+            <a href="hockeyplayer.html">playerpage</a>
+            <p> </p>
+            <a href="hockeyteam.html">Team page example</a>
+            <p> </p>
+            <a href="hockeyextra.html">Extra Information</a>
+            <p> </p>
+            <a href="mailto:ryan.johnson@uri.edu">Contact Me!</a>
+        </div>
+    <script src="script.js"></script>
+    <script src="events.js"></script>
+    </body>
+
+
+</html>
