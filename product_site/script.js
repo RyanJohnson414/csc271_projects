@@ -142,17 +142,17 @@ if(submitButton != null) {
 // });
 
 
-function selectTeam(team) {
+// function selectTeam(team) {
 
-    sessionStorage.setItem("selectedTeam", team.abbreviation);
+//     sessionStorage.setItem("selectedTeam", team.abbreviation);
 
-    window.location.href = "hockeyteam.html";
-}
+//     window.location.href = "hockeyteam.html";
+// }
 
-document.getElementById("Boston").addEventListener("click", function() {
-    selectTeam({abbreviation: "BOS"});
-});
+// document.getElementById("Boston").addEventListener("click", function() {
+//     selectTeam({abbreviation: "BOS"});
+// });
 
-document.getElementById("Buffalo").addEventListener("click", function() {
-    selectTeam({abbreviation: "BUF"});
-});
+// document.getElementById("Buffalo").addEventListener("click", function() {
+//     selectTeam({abbreviation: "BUF"});
+// });
